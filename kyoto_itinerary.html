@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>京都行程表（實用派＋交通版）｜3/11–3/13</title>
+<style>
+  :root{
+    --bg:#f6f7f9; --card:#fff; --text:#111; --muted:#666; --line:#e6e8ee; --accent:#0b5;
+    --shadow: 0 6px 18px rgba(0,0,0,.06); --radius:14px;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#0f1115; --card:#171a21; --text:#f2f4f8; --muted:#a9b0bd; --line:#2a2f3a; --accent:#4dffb8; --shadow: 0 6px 18px rgba(0,0,0,.35); }
+  }
+  *{ box-sizing:border-box; }
+  body{ margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"Noto Sans TC",sans-serif; background:var(--bg); color:var(--text); }
+  header{
+    padding:18px 16px 10px; position:sticky; top:0; z-index:5;
+    backdrop-filter: blur(10px);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    border-bottom:1px solid var(--line);
+  }
+  .wrap{ max-width:1020px; margin:0 auto; padding:12px 12px 50px; }
+  .title{ display:flex; gap:10px; align-items:flex-end; flex-wrap:wrap; }
+  h1{ margin:0; font-size:18px; }
+  .sub{ color:var(--muted); font-size:12px; margin-top:6px; line-height:1.5; }
+  .grid{ display:grid; gap:12px; grid-template-columns:1fr; }
+  @media (min-width: 920px){
+    .grid{ grid-template-columns: 1.25fr .75fr; align-items:start; }
+    .side{ position:sticky; top:78px; }
+  }
+  .card{
+    background:var(--card); border:1px solid var(--line);
+    border-radius:var(--radius); box-shadow:var(--shadow);
+    padding:14px;
+  }
+  details{
+    border:1px solid var(--line); border-radius: 12px;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    overflow:hidden; margin-bottom:12px;
+  }
+  summary{
+    list-style:none; cursor:pointer; padding:12px 12px;
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    font-weight:800;
+  }
+  summary::-webkit-details-marker{ display:none; }
+  .pill{
+    font-weight:800; font-size:12px; color:var(--muted);
+    border:1px solid var(--line);
+    padding:4px 8px; border-radius:999px;
+  }
+  .content{ padding:0 12px 12px; }
+  .row{
+    display:grid; grid-template-columns: 86px 1fr;
+    gap:10px; padding:10px 0; border-top:1px dashed var(--line);
+  }
+  .row:first-child{ border-top:none; }
+  .time{ font-weight:900; color:var(--muted); }
+  .place{ font-weight:900; }
+  .meta{ color:var(--muted); font-size:12px; line-height:1.45; }
+  .btns{ display:flex; flex-wrap:wrap; gap:8px; margin-top:6px; }
+  a.btn{
+    display:inline-flex; align-items:center; gap:6px; text-decoration:none; color:var(--text);
+    border:1px solid var(--line); padding:7px 10px; border-radius:10px;
+    font-size:12px; font-weight:800;
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+  }
+  a.btn:hover{ border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  .hint{
+    margin-top:10px; padding:10px 12px; border-left:4px solid var(--accent);
+    background: color-mix(in srgb, var(--accent) 10%, var(--card));
+    border-radius: 10px; color: var(--muted); font-size:12px; line-height:1.55;
+  }
+  .tag{
+    display:inline-block; font-size:11px; font-weight:900;
+    padding:3px 8px; border-radius:999px; border:1px solid var(--line);
+    color:var(--muted);
+  }
+  .traffic{
+    margin-top:8px; padding:10px 12px;
+    border:1px solid var(--line); border-radius:12px;
+    background: color-mix(in srgb, var(--card) 90%, transparent);
+    font-size:12px; line-height:1.55;
+  }
+  .traffic b{ font-weight:900; }
+  .traffic .k{ color:var(--muted); font-weight:900; }
+  .kv{ display:flex; justify-content:space-between; gap:10px; padding:8px 0; border-top:1px dashed var(--line); font-size:13px; }
+  .kv:first-of-type{ border-top:none; }
+  .kv b{ font-weight:900; }
+  .printbar{ display:flex; gap:10px; flex-wrap:wrap; margin-top:10px; }
+  button{
+    border:1px solid var(--line);
+    background: color-mix(in srgb, var(--card) 92%, transparent);
+    color:var(--text);
+    padding:10px 12px; border-radius:12px;
+    font-weight:900; cursor:pointer;
+  }
+  button:hover{ border-color: color-mix(in srgb, var(--accent) 40%, var(--line)); }
+  @media print{
+    header{ position:static; border-bottom:none; backdrop-filter:none; }
+    .side{ position:static; }
+    .print-hide{ display:none !important; }
+    body{ background:#fff; }
+    .card, details{ box-shadow:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="title">
+      <h1>京都行程表（實用派＋交通版）</h1>
+      <span class="pill">3/11–3/13｜OMO3 京都東寺</span>
+    </div>
+    <div class="sub">
+      特色：每段移動都有「怎麼搭／時間／費用／票卡」。<br>
+      票價會因版本與調整而變動；此表以常見成人票區間整理，現場以閘門/售票機顯示為準。
+    </div>
+  </div>
+</header>
+
+<div class="wrap grid">
+  <main>
+
+    <!-- 票卡總則 -->
+    <div class="card">
+      <div style="font-weight:900; font-size:14px;">票卡怎麼用（先讀這段省你一堆腦）</div>
+      <div class="traffic" style="margin-top:10px;">
+        <div><span class="k">首選：</span><b>交通系IC（ICOCA / Suica / PASMO）</b> → JR、地鐵、私鐵、巴士大多可刷，轉乘最順。</div>
+        <div><span class="k">京都一日券：</span><b>Subway & Bus 1-Day Pass 1,100円</b> → 若你當天會搭很多趟市巴士/地鐵再買（3/12最可能用到）。</div>
+        <div><span class="k">HARUKA：</span><b>關西機場 → 京都站</b>，自由席/指定席價差＋是否搭到機場特急券不同，請以購票畫面為準。</div>
+      </div>
+      <div class="hint">判斷「要不要買1日券」的邏輯很簡單：你如果主要都在走路（東山），其實IC刷一刷就好；你如果巴士/地鐵會搭很多趟，才值得。</div>
+    </div>
+
+    <!-- 3/11 -->
+    <details open>
+      <summary>
+        <span>3/11（抵達日）市區輕鬆走</span>
+        <span class="pill">重點：錦市場趁早｜晚上祇園氛圍</span>
+      </summary>
+      <div class="content">
+
+        <div class="row">
+          <div class="time">抵達</div>
+          <div>
+            <div class="place">關西機場 → HARUKA → 京都站 → 飯店入住</div>
+            <div class="meta"><span class="tag">交通主線</span> 這段不要省：直達最省精神。</div>
+            <div class="traffic">
+              <div><b>怎麼搭：</b>關西機場站（JR）→ 搭 <b>JR特急 HARUKA</b> → <b>京都站</b></div>
+              <div><b>時間：</b>約 70–75 分（不含入境與換票）</div>
+              <div><b>費用：</b>常見約 <b>3,060円（自由席）</b>／<b>約3,500円（指定席）</b>（以實際購票為準）</div>
+              <div><b>支付：</b>售票機/窗口購票；也可用線上預約（有些票種需換票）</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://maps.app.goo.gl/eHdvCFAuRuUqZXw36">📍 飯店地圖</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kyoto+Station">🚉 京都站</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kansai+International+Airport+Station+JR">✈️ 關西機場站（JR）</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">16:30</div>
+          <div>
+            <div class="place">京都站 → 錦市場</div>
+            <div class="meta"><span class="tag">買吃逛</span> 錦市場接近傍晚會越來越少店開。</div>
+            <div class="traffic">
+              <div><b>怎麼搭（簡單版）：</b><b>地鐵烏丸線</b> 京都 → 四条（Shijo）→ 步行 5–10 分到錦市場</div>
+              <div><b>時間：</b>地鐵約 4 分 + 走路 5–10 分</div>
+              <div><b>費用：</b>單程約 220–260円級距（以站內票價為準）</div>
+              <div><b>支付：</b>IC卡直接刷（建議）／或買單程票</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Nishiki+Market">🗺️ 錦市場</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Shijo+Station+Kyoto+Subway">🚇 四条站</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">18:00</div>
+          <div>
+            <div class="place">錦市場 → 河原町/四条（逛街）</div>
+            <div class="meta">基本上就是走路範圍。</div>
+            <div class="traffic">
+              <div><b>怎麼走：</b>錦市場 → 河原町商圈，步行為主</div>
+              <div><b>時間：</b>約 8–15 分（看你停不停）</div>
+              <div><b>費用：</b>0円</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kawaramachi+Kyoto">🗺️ 河原町</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">19:30</div>
+          <div>
+            <div class="place">河原町 → 花見小路（祇園）</div>
+            <div class="meta">晚上的祇園比白天更像「京都」。</div>
+            <div class="traffic">
+              <div><b>怎麼走：</b>河原町 → 八坂神社方向 → 花見小路（步行）</div>
+              <div><b>時間：</b>約 10–20 分</div>
+              <div><b>費用：</b>0円</div>
+              <div><b>備選（下雨/懶得走）：</b>搭巴士到祇園站牌（刷IC卡）</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Hanamikoji+Street">🗺️ 花見小路</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gion+Kyoto">🗺️ 祇園</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">21:00</div>
+          <div>
+            <div class="place">祇園 → 京都站 → 京都塔</div>
+            <div class="meta">收尾回京都站最穩，不用在市區硬撐。</div>
+            <div class="traffic">
+              <div><b>怎麼回（最穩）：</b>從祇園周邊搭 <b>市巴士</b> 或 <b>京阪＋地鐵</b> 回京都站（看你所在位置選最少轉乘）</div>
+              <div><b>時間：</b>約 20–35 分（含等車）</div>
+              <div><b>費用：</b>市巴士單趟通常約 230円級距；地鐵/私鐵依段計價（建議IC卡）</div>
+              <div><b>京都塔：</b>門票約 900円（現場為準）</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kyoto+Tower">🗺️ 京都塔</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kyoto+Station">🚉 京都站</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">3/11 的目標是「把身體調到日本時區」，不是拚景點數。你今天拚越兇，明天稻荷越痛苦。</div>
+      </div>
+    </details>
+
+    <!-- 3/12 -->
+    <details open>
+      <summary>
+        <span>3/12（東山縱走日）稻荷 → 清水 → 三年坂 → 八坂 → 祇園</span>
+        <span class="pill">重點：早到稻荷｜一次上坡後一路下坡</span>
+      </summary>
+      <div class="content">
+
+        <div class="row">
+          <div class="time">07:30</div>
+          <div>
+            <div class="place">飯店/京都站 → 伏見稻荷（JR）</div>
+            <div class="meta"><span class="tag">必早到</span> 越晚越像跨年現場。</div>
+            <div class="traffic">
+              <div><b>怎麼搭（最直）：</b>京都站 → 搭 <b>JR奈良線</b> → <b>稻荷站</b> → 出站就是鳥居入口</div>
+              <div><b>時間：</b>車程約 5 分 + 步行 1–3 分</div>
+              <div><b>費用：</b>JR短程單趟約 150–200円級距（以售票機顯示為準）</div>
+              <div><b>支付：</b>IC卡刷入站（建議）</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Inari+Station+JR">🚉 JR稻荷站</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fushimi+Inari+Taisha">🗺️ 伏見稻荷</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">10:30</div>
+          <div>
+            <div class="place">伏見稻荷 →（京阪）→ 清水五条 / 祇園四条</div>
+            <div class="meta"><span class="tag">轉乘</span> 用京阪線切進東山最順。</div>
+            <div class="traffic">
+              <div><b>怎麼搭：</b>從稻荷步行到 <b>京阪「伏見稻荷站」</b> → 搭 <b>京阪本線</b> → <b>清水五条站</b>（或 <b>祇園四条站</b>，看你要先去哪）</div>
+              <div><b>時間：</b>車程約 7–10 分 + 步行/等車時間</div>
+              <div><b>費用：</b>常見票價區間 <b>190–260円</b>（以站內票價為準）</div>
+              <div><b>支付：</b>IC卡刷入出站（建議）</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Fushimi-Inari+Station+Keihan">🚉 京阪伏見稻荷站</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kiyomizu-Gojo+Station">🚉 清水五条站</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gion-Shijo+Station">🚉 祇園四条站</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">11:30</div>
+          <div>
+            <div class="place">清水寺（之後一路下坡逛三年坂）</div>
+            <div class="meta">清水寺上坡是今天唯一硬仗，後面一路舒服。</div>
+            <div class="traffic">
+              <div><b>怎麼到清水寺：</b>清水五条站 → 步行上坡約 20–30 分；或搭市巴士到「五条坂/清水道」再走</div>
+              <div><b>費用：</b>步行 0円；市巴士單趟通常約 230円級距（刷IC卡）</div>
+              <div><b>門票：</b>約 400円（現場為準）</div>
+              <div><b>票卡策略：</b>如果你今天會一直搭巴士＋地鐵 → 可考慮 <b>Subway & Bus 1-Day Pass 1,100円</b>；不然用IC卡最省。</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kiyomizu-dera">🗺️ 清水寺</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Sannenzaka+Kyoto">🗺️ 三年坂</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">15:30</div>
+          <div>
+            <div class="place">三年坂 → 八坂神社 → 祇園</div>
+            <div class="meta"><span class="tag">黃金時段</span> 傍晚最好拍，也最容易「逛到忘記回家」。</div>
+            <div class="traffic">
+              <div><b>怎麼走：</b>三年坂一路往北走 → 八坂神社 → 祇園核心區（步行串起來）</div>
+              <div><b>時間：</b>純走路約 20–35 分（不含停拍/買）</div>
+              <div><b>費用：</b>0円</div>
+              <div><b>和服提醒：</b>想租→建議午後在清水周邊租，別穿去稻荷爬樓梯。</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Yasaka+Shrine">🗺️ 八坂神社</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Gion+Kyoto">🗺️ 祇園</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">今天你唯一要「狠」的是早起。其餘都走地勢：先爬一次清水，後面一路下坡，讓腿覺得你是個好人。</div>
+      </div>
+    </details>
+
+    <!-- 3/13 -->
+    <details open>
+      <summary>
+        <span>3/13（伊根・天橋立一日遊）→ 晚上到大阪日本橋</span>
+        <span class="pill">重點：加購先決策｜到大阪只做入住＋宵夜</span>
+      </summary>
+      <div class="content">
+
+        <div class="row">
+          <div class="time">08:40</div>
+          <div>
+            <div class="place">京都站八条口 集合（Klook 巴士）</div>
+            <div class="meta"><span class="tag">集合</span> 提早 10–15 分到；早餐車上吃。</div>
+            <div class="traffic">
+              <div><b>怎麼到集合點：</b>不管你住哪，先以 <b>京都站「八条口」</b>為目標走到站前廣場</div>
+              <div><b>支付：</b>今天主要交通已含在團內（以你的Klook內容為準）</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kyoto+Station+Hachijo+Exit">🗺️ 八条口</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">加購</div>
+          <div>
+            <div class="place">伊根遊船 / 天橋立纜車 / 智恩寺籤詩（視現場）</div>
+            <div class="meta"><span class="tag">費用</span> 這些通常不是團費內含（以你的票券說明為準）。</div>
+            <div class="traffic">
+              <div><b>伊根遊船：</b>常見約 1,000–1,200円級距</div>
+              <div><b>天橋立上觀景台：</b>纜車/登山車來回常見約 850円級距</div>
+              <div><b>智恩寺籤詩：</b>常見約 300円級距</div>
+              <div><b>支付：</b>現金或IC/信用卡視現場（建議現金備著）</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="time">20:00</div>
+          <div>
+            <div class="place">大阪 近鐵日本橋站下車 → 入住黑門住宿</div>
+            <div class="meta"><span class="tag">收工</span> 今天不排景點，否則你會在大阪第一天直接爆。</div>
+            <div class="traffic">
+              <div><b>怎麼走：</b>日本橋站 → 住宿（步行為主，依你實際出口）</div>
+              <div><b>費用：</b>0円</div>
+            </div>
+            <div class="btns">
+              <a class="btn" target="_blank" href="https://maps.app.goo.gl/tCWhfiMf2SU9P16T9">📍 大阪住宿地圖</a>
+              <a class="btn" target="_blank" href="https://www.google.com/maps/search/?api=1&query=Kintetsu+Nippombashi+Station">🚉 近鐵日本橋站</a>
+            </div>
+          </div>
+        </div>
+
+        <div class="hint">你3/13的精神值會被巴士吃掉。到大阪後的最佳行程：入住 → 熱食 → 洗澡 → 睡。其餘都是逞強。</div>
+      </div>
+    </details>
+
+    <div class="card print-hide">
+      <div style="font-weight:900; margin-bottom:6px;">快速操作</div>
+      <div class="printbar">
+        <button onclick="expandAll(true)">展開全部</button>
+        <button onclick="expandAll(false)">收合全部</button>
+        <button onclick="window.print()">列印 / 存成 PDF</button>
+      </div>
+      <div class="sub" style="margin-top:8px;">手機：分享 → 列印 → 存成PDF，也可直接備份。</div>
+    </div>
+
+  </main>
+
+  <aside class="side">
+    <div class="card">
+      <div style="font-weight:900; font-size:14px; margin-bottom:8px;">快速判斷：你需要買哪張票？</div>
+      <div class="kv"><span>只想無腦通行</span><b>IC卡（ICOCA等）</b></div>
+      <div class="kv"><span>3/12 巴士/地鐵搭很多趟</span><b>1日券 1,100円</b></div>
+      <div class="kv"><span>機場→京都</span><b>HARUKA 單程</b></div>
+      <div class="hint">策略：先準備IC卡；到了3/12早上再看自己會不會一直搭車，真的很多趟再買1日券，避免買了卻一直走路。</div>
+    </div>
+  </aside>
+</div>
+
+<script>
+  function expandAll(open){
+    document.querySelectorAll("details").forEach(d => d.open = open);
+  }
+</script>
+
+</body>
+</html>
